@@ -15,7 +15,7 @@ export default function ProductCard({ product }) {
     const displayImage = isHovered && images.length > 1 ? images[1] : images[0];
 
     return (
-        <div className="group relative bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden flex flex-col h-[35vh] md:h-full">
+        <div className="group relative bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden flex flex-col h-[35vh] md:h-full mb-5">
             {/* Image Container */}
             <div
                 className="relative aspect-square w-full overflow-hidden bg-gray-100"

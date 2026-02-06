@@ -1,20 +1,26 @@
 import Navbar from '@/components/Navbar';
 import './globals.css';
+import { QueryProvider } from '@/components/provider/query-provider';
+import { ClerkProvider } from '@clerk/nextjs';
 
 export const metadata = {
-  title: 'MediShop - Your Online Pharmacy',
-  description: 'Buy medicines online with ease.',
+  title: 'Indian Gold Health Care',
+  description: 'Buy medicines with ease.',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <ClerkProvider>
+      <html lang="en" suppressHydrationWarning>
       <body>
-        <Navbar />
+        <QueryProvider>
+          <Navbar />
         <main className="min-h-screen bg-gray-50">
           {children}
         </main>
+        </QueryProvider>
       </body>
     </html>
+    </ClerkProvider>
   );
 }

@@ -2,9 +2,24 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { SignInButton, SignUpButton,SignOutButton, UserButton, SignedIn, SignedOut } from '@clerk/nextjs';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { useUser } from '@clerk/nextjs';
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
+
+    const router = useRouter();
+      const { user, isLoaded } = useUser();
+    
+      const currentUser = user?.emailAddresses[0]?.emailAddress;
+    
+      const ADMIN_EMAIL = "indiangoldhealthcare@gmail.com" || "ayus135os@gmail.com"
+      // console.log(ADMIN_EMAIL)
+    
+      const adminUser = ADMIN_EMAIL.includes(currentUser);
+    //   console.log(adminUser);
 
     return (
         <nav className="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100">
@@ -17,16 +32,42 @@ export default function Navbar() {
                     </div>
 
                     {/* Desktop Menu */}
-                    <div className="hidden md:ml-6 md:flex md:space-x-8">
+                    <div className="hidden md:ml-6 md:flex md:space-x-4">
                         <Link href="/" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
                             Home
                         </Link>
                         <Link href="/category" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
                             Categories
                         </Link>
-                        <Link href="/add-product" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
-                            Add Product
-                        </Link>
+                        {adminUser && (
+                            <Link href="/add-product" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                                Add Product
+                            </Link>
+                        )}
+
+                        <div className='flex gap-2'>
+                            <SignedOut>
+                        
+                                <SignInButton>
+                                    <button className="bg-gray-800 hover:bg-gray-900 text-white cursor-pointer font-bold px-2 rounded-lg ">
+                                        Sign In
+                                    </button>
+                                </SignInButton>
+                                <SignUpButton>
+                                    <button className="bg-gray-800 hover:bg-gray-900 text-white cursor-pointer font-bold px-2 rounded-lg">
+                                        Sign Up
+                                    </button>
+                                </SignUpButton>
+                            
+                        </SignedOut>
+                        <SignedIn>
+                            <div className="flex items-center gap-2">
+                                <UserButton />
+                            </div>
+                        </SignedIn>
+                        </div>
+
+
                     </div>
 
                     {/* Mobile menu button */}
@@ -71,13 +112,35 @@ export default function Navbar() {
                         >
                             Categories
                         </Link>
-                        <Link
+                        {adminUser && (
+                            <Link
                             href="/add-product"
                             onClick={() => setIsOpen(false)}
                             className="text-gray-700 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium"
                         >
                             Add Product
                         </Link>
+                        )}
+
+                        <SignedOut>
+                        
+                                <SignInButton>
+                                    <button className="bg-gray-800 hover:bg-gray-900 text-white font-bold py-1 px-3 rounded-lg ">
+                                        Sign In
+                                    </button>
+                                </SignInButton>
+                                <SignUpButton>
+                                    <button className="bg-gray-800 hover:bg-gray-900 text-white font-bold py-1 px-3 rounded-lg">
+                                        Sign Up
+                                    </button>
+                                </SignUpButton>
+                            
+                        </SignedOut>
+                        <SignedIn>
+                            <div className="flex items-center space-x-4 max-w-5xl ml-auto  justify-end">
+                                <UserButton />
+                            </div>
+                        </SignedIn>
                     </div>
                 </div>
             )}

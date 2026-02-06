@@ -1,9 +1,21 @@
 import { getProductById } from '@/lib/actions';
 import Link from 'next/link';
+import DeleteProductButton from '@/components/DeleteProductButton';
+import UpdateProductButton from '@/components/UpdateProductButton';
+import { currentUser } from '@clerk/nextjs/server';
+
+
 
 export default async function ProductPage({ params }) {
     const { id } = await params; // Next.js 15 requires awaiting params
     const product = await getProductById(id);
+
+    const user = currentUser();
+    const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "ayus135os@gmail.com";
+
+    const adminUser = user?.primaryEmailAddress?.emailAddress === ADMIN_EMAIL;
+    // console.log(adminUser)
+
 
     if (!product) {
         return (
@@ -66,9 +78,11 @@ export default async function ProductPage({ params }) {
                         </div>
 
                         <div className="mt-auto">
-                            <button className="w-full bg-blue-600 text-white font-bold py-4 px-8 rounded-xl hover:bg-blue-700 transform transition hover:-translate-y-1 shadow-lg hover:shadow-blue-500/30">
-                                Add to Cart
-                            </button>
+                           {adminUser && <>
+                             <UpdateProductButton product={product} />
+                            <DeleteProductButton productId={product._id} />
+                           </>}
+                            
                         </div>
                     </div>
                 </div>
